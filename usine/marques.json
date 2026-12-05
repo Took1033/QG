@@ -1,0 +1,66 @@
+{
+  "pollenrare": {
+    "nom": "Pollen Rare",
+    "compte": "polllenrare",
+    "blogId": "6441539",
+    "site": "pollenrare.com",
+    "fin": {
+      "titre": "Pollen Rare",
+      "sous_titre": "graines rares · en précommande",
+      "ligne3": "pollenrare.com"
+    },
+    "style": "Mélange macro time-lapse (germination, éclosion de fleurs rares, pollen) et mains de jardinier documentaire (semis, terre, étiquettes). Lumière naturelle chaude, rythme calme.",
+    "interdits": [
+      "pâte à modeler",
+      "mascotte",
+      "gros plan de mains générées par IA",
+      "texte incrusté par l'IA",
+      "logos de marques tierces"
+    ],
+    "requetes_stock": [
+      "seed germination timelapse",
+      "flower blooming timelapse",
+      "planting seeds hands",
+      "gardener hands soil",
+      "seedling trays close up",
+      "rare flower macro",
+      "bee pollen macro"
+    ],
+    "horaires": [
+      "mardi 19:00",
+      "vendredi 19:00"
+    ],
+    "prefixe": "pr"
+  },
+  "oceanbrothers": {
+    "nom": "Ocean Brothers",
+    "compte": "oceanbrothersedition",
+    "blogId": "8597118",
+    "site": "",
+    "fin": {
+      "titre": "Ocean Brothers",
+      "sous_titre": "vestes surf brodées · édition Lacanau",
+      "ligne3": "précommandes le 1er mars 2027"
+    },
+    "style": "Ambiance surf atlantique, aube et coucher de soleil, dune, houle, combinaison, planche. Cinématique, grain chaud, rythme posé puis action.",
+    "interdits": [
+      "scène de déshabillage",
+      "visage en gros plan généré par IA",
+      "logos de marques tierces (Rip Curl, Quiksilver…)",
+      "nom de lieu affirmé si la vidéo n'y a pas été tournée"
+    ],
+    "requetes_stock": [
+      "surfer walking beach board",
+      "surfing sunset",
+      "surfer waves",
+      "ocean waves aerial",
+      "surfer paddling",
+      "beach dune sunrise"
+    ],
+    "horaires": [
+      "mercredi 19:00",
+      "samedi 11:00"
+    ],
+    "prefixe": "ob"
+  }
+}

@@ -1,0 +1,9 @@
+{"sortie":"/tmp/out/ob-2026-12-reel30-v1.mp4","musique":"synthe",
+"plans":[
+{"src":"/tmp/src/ob5.mp4","debut":3,"duree":4.5,"luminosite":0.1,"texte":"Avant tout le monde."},
+{"src":"/tmp/src/ob1.mp4","debut":0,"duree":5,"texte":"Juste toi,\nla dune et la houle."},
+{"src":"/tmp/src/ob2.mp4","debut":4,"duree":5,"texte":"Cette lumière-là."},
+{"src":"/tmp/src/ob3.mp4","debut":0,"duree":4.5,"texte":"Une vague de plus."},
+{"src":"/tmp/src/ob6.mp4","debut":0,"duree":4.2,"texte":"Toujours une de plus."},
+{"src":"/tmp/src/ob2.mp4","debut":15,"duree":4.8,"texte":"Une veste brodée\npour chaque session."}],
+"fin":{"titre":"Ocean Brothers","sous_titre":"vestes surf brodées · édition Lacanau","ligne3":"précommandes le 1er mars 2027","duree":3.5,"fond":"/tmp/src/ob2.mp4","fond_debut":20}}

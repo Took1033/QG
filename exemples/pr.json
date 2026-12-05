@@ -1,0 +1,9 @@
+{"sortie":"/tmp/out/pr-2026-12-reel30-v1.mp4","musique":"synthe",
+"plans":[
+{"src":"/tmp/src/pr6.mp4","debut":0,"duree":5,"vitesse":4,"texte":"Une graine rare\nse réveille…","y":"h*0.60"},
+{"src":"/tmp/src/pr1.mp4","debut":5,"duree":5,"texte":"On lui donne un nom."},
+{"src":"/tmp/src/pr2.mp4","debut":2,"duree":4.5,"texte":"On la sème à la main."},
+{"src":"/tmp/src/pr4.mp4","debut":1,"duree":5,"texte":"Dans une terre vivante."},
+{"src":"/tmp/src/pr3.mp4","debut":0,"duree":4.5,"texte":"Avec beaucoup de patience."},
+{"src":"/tmp/src/pr5.mp4","debut":2.2,"duree":4.5,"texte":"Et un jour… elle fleurit."}],
+"fin":{"titre":"Pollen Rare","sous_titre":"graines rares · en précommande","ligne3":"pollenrare.com","duree":3.5,"fond":"/tmp/src/pr7.mp4","fond_debut":10}}

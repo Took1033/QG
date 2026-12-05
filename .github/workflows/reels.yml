@@ -1,0 +1,46 @@
+name: Usine à Reels
+
+on:
+  schedule:
+    - cron: "0 14 * * 0"   # dimanche 15h Paris (heure d'hiver)
+  workflow_dispatch:
+    inputs:
+      marque: {description: "pollenrare, oceanbrothers ou toutes", default: "toutes"}
+      nombre: {description: "Reels par marque", default: "2"}
+      mode:   {description: "stock (0 €) ou ia (Runway, payant)", default: "stock"}
+      sujet:  {description: "Sujet libre (facultatif)", default: ""}
+  repository_dispatch:
+    types: [reels]          # déclenché par la file QG de Jarvis
+
+permissions:
+  contents: write
+
+concurrency: usine-reels
+
+jobs:
+  fabriquer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      RUNWAYML_API_SECRET: ${{ secrets.RUNWAYML_API_SECRET }}
+      CLAUDE_MODELE: ${{ vars.CLAUDE_MODELE || 'claude-sonnet-5-5' }}
+      RUNWAY_MODELE: ${{ vars.RUNWAY_MODELE || 'kling3.0_pro' }}
+      MAX_PLANS_IA: ${{ vars.MAX_PLANS_IA || '12' }}
+      MARQUE: ${{ github.event.inputs.marque || github.event.client_payload.marque || 'toutes' }}
+      NOMBRE: ${{ github.event.inputs.nombre || github.event.client_payload.nombre || '2' }}
+      MODE:   ${{ github.event.inputs.mode   || github.event.client_payload.mode   || 'stock' }}
+      SUJET:  ${{ github.event.inputs.sujet  || github.event.client_payload.sujet  || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Outils (ffmpeg, police Inter)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
+      - name: Fabriquer les Reels
+        run: python3 usine/main.py --marque "$MARQUE" --nombre "$NOMBRE" --mode "$MODE" --sujet "$SUJET" --sortie sorties
+      - name: Publier le lot (release GitHub = liens publics pour Metricool et le Studio)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          TAG="lot-$(date +%Y%m%d-%H%M)"
+          gh release create "$TAG" sorties/*.mp4 sorties/*.jpg sorties/*.json \
+            --title "Reels $TAG" --notes "Lot à valider dans le Studio d'Echo. Rien n'est publié sans Brice."
