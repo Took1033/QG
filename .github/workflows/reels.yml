@@ -38,9 +38,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter
       - name: Fabriquer les Reels
         run: python3 usine/main.py --marque "$MARQUE" --nombre "$NOMBRE" --mode "$MODE" --sujet "$SUJET" --sortie sorties
-      - name: Publier le lot (release GitHub = liens publics pour Metricool et le Studio)
-        env: {GH_TOKEN: "${{ github.token }}"}
+      - name: Déposer le lot dans media/ (liens raw publics pour Metricool et le Studio)
         run: |
-          TAG="lot-$(date +%Y%m%d-%H%M)"
-          gh release create "$TAG" sorties/*.mp4 sorties/*.jpg sorties/*.json \
-            --title "Reels $TAG" --notes "Lot à valider dans le Studio d'Echo. Rien n'est publié sans Brice."
+          mkdir -p media && cp sorties/*.mp4 sorties/*.jpg sorties/*.json media/
+          git config user.name "usine-reels" && git config user.email "actions@users.noreply.github.com"
+          git add media && git commit -m "Lot $(date +%Y%m%d-%H%M) à valider" && git push

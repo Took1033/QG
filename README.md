@@ -13,10 +13,10 @@ puis en brouillon Metricool. **Rien n'est publié sans le bouton Valider de Bric
    un nouveau plan au maximum en cas de rejet.
 4. **Montage** (`usine/montage.py`, ffmpeg) : 1080x1920, fondus enchaînés, textes lisibles (bandeau), carte de fin, nappe musicale
    générée (libre de droits par construction).
-5. **Livraison** : une *release* GitHub par lot avec `.mp4`, `.jpg` (aperçu) et `.json` (fiche). Les liens sont publics,
-   ce qui permet à Metricool de récupérer la vidéo.
-6. **Pont vers Jarvis** (côté Claude, tâche QG horaire) : lit la dernière release, écrit chaque fiche dans la collection
-   `studio` de la page Jarvis (poster en data:image, `video_mp4` = lien de la release), crée le brouillon Metricool
+5. **Livraison** : le lot (`.mp4`, `.jpg` aperçu, `.json` fiche) est ajouté au dossier `media/` du dépôt. Les liens
+   `raw.githubusercontent.com/Took1033/QG/main/media/...` sont publics si le dépôt est public : Metricool récupère la vidéo par ce lien.
+6. **Pont vers Jarvis** (côté Claude, tâche QG horaire) : lit les nouvelles fiches de `media/`, écrit chaque fiche dans la collection
+   `studio` de la page Jarvis (poster en data:image, `video_mp4` = lien raw), crée le brouillon Metricool
    (draft=true, autoPublish=false, isAiGenerated selon le mode). À la validation dans le Studio, le QG passe le brouillon en programmé.
    À un refus, le QG ajoute la raison dans `refus.json` (commit) : l'usine ne refera plus ce défaut.
 
